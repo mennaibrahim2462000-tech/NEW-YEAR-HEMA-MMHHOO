@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة 2027 ❤️</title>
+<style>
+* { box-sizing: border-box; }
+:root { --gold:#f5d7a1; --pink:#f8a6bc; --red:#e83d66; --bg:#120810; }
+html { scroll-behavior: smooth; }
+body {
+  margin:0; min-height:100vh; min-height:100dvh;
+  background: radial-gradient(ellipse at top, #481026, #200b17 48%, #10070e 100%);
+  background-attachment: fixed; color:#f9e9dd;
+  font-family: Tahoma, Arial, sans-serif; overflow-x:hidden;
+}
+button { font-family:inherit; cursor:pointer; }
+[hidden] { display:none !important; }
+#sky { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+.page { position:relative; z-index:1; }
+
+/* نجمتا المعاينة */
+.dev-controls {
+  position:fixed; top:max(5px, env(safe-area-inset-top)); left:50%;
+  transform:translateX(-50%); display:flex; direction:ltr; gap:5px; z-index:100;
+}
+.dev-controls button {
+  width:23px; height:23px; padding:0; border:0; border-radius:50%;
+  background:transparent; color:#e6c6a65c; font-size:12px;
+}
+.dev-controls button:hover { color:var(--gold); background:#ffffff15; }
+
+/* الشاشات */
+.screen {
+  min-height:100vh; min-height:100dvh; padding:55px 20px 35px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; animation:appear .8s ease backwards;
+}
+@keyframes appear {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* العد التنازلي */
+.year {
+  font:normal clamp(72px,22vw,135px) Georgia, serif; letter-spacing:6px;
+  margin:0; color:var(--gold); text-shadow:0 0 35px #eab66b44;
+}
+.subtitle { direction:ltr; font:12px Georgia, serif; letter-spacing:6px; color:#d7ad80; margin:8px 0 22px; }
+h2 { font-weight:normal; font-size:clamp(23px,5.5vw,34px); line-height:1.6; }
+.timer { display:flex; direction:ltr; gap:clamp(5px,2vw,13px); }
+.unit { width:clamp(52px,16vw,90px); }
+.number {
+  display:block; padding:12px 3px; border:1px solid #883950; border-radius:10px;
+  background:#461326; color:var(--gold); font:normal clamp(27px,7vw,42px) Georgia, serif;
+}
+.label { display:block; margin-top:8px; color:#cbaab4; font-size:12px; }
+.hint { color:#c3a3ae; font-size:14px; line-height:1.8; margin:20px 0; }
+.main-btn {
+  padding:12px 25px; border:1px solid #a45d75; border-radius:30px;
+  background:#621832; color:#ffe6d5; font-size:17px; transition:background .3s, transform .3s;
+}
+.main-btn:hover:not(:disabled) { background:#84213f; transform:scale(1.03); }
+.main-btn:disabled { background:#351623; color:#957786; border-color:#573344; cursor:not-allowed; opacity:.65; }
+
+/* الاحتفال */
+.party-title {
+  direction:ltr; font:normal clamp(38px,10vw,80px) Georgia, serif;
+  color:var(--gold); animation:glow 2s ease infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow:0 0 10px #e8ae65; }
+  to { text-shadow:0 0 35px #f9ca85; }
+}
+
+/* الظرف */
+.envelope {
+  position:relative; width:min(310px,80vw); aspect-ratio:1.6; border:0; border-radius:8px;
+  background:#741531; box-shadow:0 16px 45px #0007; padding:0; perspective:700px;
+}
+.envelope::before {
+  content:""; position:absolute; inset:0; border-radius:8px; background:#922144;
+  clip-path:polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+.flap {
+  position:absolute; inset:0 0 auto; height:58%; background:#a72a50;
+  clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top; transition:transform .8s ease;
+}
+.seal {
+  position:absolute; top:48%; left:50%; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+  background:#e4b96e; color:#743b23; font-size:22px; transition:opacity .3s;
+}
+.envelope.open .flap { transform:rotateX(175deg); }
+.envelope.open .seal { opacity:0; }
+
+/* الرسالة */
+#letterScreen { justify-content:flex-start; padding-top:65px; padding-bottom:60px; }
+.letter {
+  position:relative; width:min(440px,100%); background:#f1e6d8; color:#54283b;
+  border-radius:10px; padding:30px 24px; box-shadow:0 15px 50px #0006;
+}
+.letter::before { content:"✦"; position:absolute; top:12px; left:17px; color:#932441; }
+.letter h2 { margin:0 0 15px; color:#88213e; }
+#message { white-space:pre-wrap; font-size:17px; line-height:2.1; overflow-wrap:anywhere; }
+.letter-heart { color:#b3294c; font-size:24px; }
+
+/* ذكريات السنة */
+.memories { width:min(1000px,100%); margin:32px auto 0; animation:appear 1s ease backwards; }
+.memories h2 { color:var(--gold); margin:0 0 18px; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(145px,40vw),1fr)); gap:13px; }
+.photo {
+  display:block; width:100%; max-width:320px; justify-self:center; padding:5px;
+  border:1px solid #794056; border-radius:12px; background:#361322;
+  overflow:hidden; animation:appear .7s ease backwards;
+}
+.photo img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:8px; }
+.photo:hover { border-color:var(--gold); }
+.photo.empty {
+  display:grid; place-items:center; aspect-ratio:4/5; border:2px dashed #794056;
+  color:#cbaab4; font-size:16px; cursor:default;
+}
+
+/* الفيديوهات */
+.videos { width:min(700px,100%); margin-top:32px; animation:appear 1s ease backwards; }
+.videos h2 { color:var(--gold); margin:0 0 18px; }
+.video-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px,100%),1fr)); gap:13px; }
+.video-box {
+  position:relative; aspect-ratio:9/16; max-height:70vh; width:100%;
+  border:2px dashed #794056; border-radius:12px; background:#361322; overflow:hidden;
+  display:grid; place-items:center; color:#cbaab4;
+}
+.video-box video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+
+/* السؤال */
+.question { width:100%; margin-top:38px; animation:appear 1s ease backwards; }
+.question h2 { color:var(--gold); }
+.answers { display:flex; justify-content:center; align-items:center; gap:18px; min-height:90px; position:relative; }
+#yesBtn { min-width:110px; }
+#noThinkText { color:var(--pink); font-size:20px; margin:0; animation:appear .6s ease backwards; }
+#thinkBtn {
+  min-width:105px; padding:12px 22px; border:1px solid #8a6a83; border-radius:30px;
+  background:#50384f; color:#e7d5e5; font-size:17px; z-index:10; touch-action:none;
+}
+#thinkBtn.moving { position:fixed; transition:left .14s ease, top .14s ease; }
+
+/* عارض الصور */
+#photoViewer {
+  position:fixed; inset:0; z-index:110; background:#080308ee;
+  display:flex; align-items:center; justify-content:center; padding:45px 20px;
+}
+#viewerImage { max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; }
+#closeViewer {
+  position:absolute; top:18px; right:18px; border:1px solid #8d6272;
+  background:#351224; color:white; border-radius:50%; width:38px; height:38px; font-size:23px;
+}
+
+/* النهاية */
+.love-word {
+  font-size:clamp(85px,25vw,340px); font-weight:bold; line-height:1.5; color:#ffd6df;
+  text-shadow:0 0 20px #e84f76aa, 0 0 55px #d82c6266; animation:loveAppear 1.4s ease both;
+}
+.big-heart {
+  font-size:clamp(55px,15vw,150px); animation:heartbeat 1.7s ease infinite;
+  filter:drop-shadow(0 0 18px #ed315b66);
+}
+@keyframes loveAppear {
+  from { opacity:0; transform:scale(.7); }
+  to { opacity:1; transform:scale(1); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform:scale(1); }
+  45% { transform:scale(1.12); }
+  65% { transform:scale(1); }
+  80% { transform:scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="dev-controls">
+  <button id="backStar" aria-label="المرحلة السابقة" title="رجوع">✦</button>
+  <button id="nextStar" aria-label="المرحلة التالية" title="تقدم">✦</button>
+</div>
+
+<main class="page">
+  <!-- العد التنازلي -->
+  <section id="countScreen" class="screen">
+    <h1 class="year">2027</h1>
+    <div class="subtitle">NEW YEAR</div>
+    <h2>العد التنازلي</h2>
+    <div class="timer">
+      <div class="unit"><span class="number" id="days">00</span><span class="label">يوم</span></div>
+      <div class="unit"><span class="number" id="hours">00</span><span class="label">ساعة</span></div>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="label">دقيقة</span></div>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="label">ثانية</span></div>
+    </div>
+    <p class="hint" id="countHint">الرسالة هتفتح في موعدها ❤️</p>
+    <button id="openLetter" class="main-btn" disabled>💌Open</button>
+  </section>
+
+  <!-- الاحتفال -->
+  <section id="partyScreen" class="screen" hidden>
+    <div class="party-title">Happy New Year Abo Fayrouz❤️</div>
+    <p class="hint">كل سنة وإنت معايا ✨</p>
+  </section>
+
+  <!-- الظرف -->
+  <section id="envelopeScreen" class="screen" hidden>
+    <h2>إليك رسالة</h2>
+    <button class="envelope" id="envelope" aria-label="فتح الظرف">
+      <span class="flap"></span>
+      <span class="seal">✦</span>
+    </button>
+    <p class="hint">❤️Click Here❤️</p>
+  </section>
+
+  <!-- الرسالة ثم الصور ثم السؤال -->
+  <section id="letterScreen" class="screen" hidden>
+    <article class="letter">
+      <h2 id="letterTitle">Hema ❤️</h2>
+      <p id="message"></p>
+      <div class="letter-heart">♥</div>
+    </article>
+
+    <section class="videos" id="videos" hidden>
+      <h2>🎬Our Videos</h2>
+      <div class="video-grid">
+        <div class="video-box"><span>🎬 فيديو 1</span>
+          <video src="./videos/1.mp4" data-alt="./videos/video(1).mp4" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="video-box"><span>🎬 فيديو 2</span>
+          <video src="./videos/2.mp4" data-alt="./videos/video(2).mp4" controls playsinline preload="metadata" hidden></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories" id="memories" hidden>
+      <h2>📸Memories Of The Year</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="question" id="question" hidden>
+      <h2>نكمل 2027 سوا ؟</h2>
+      <div class="answers">
+        <button class="main-btn" id="yesBtn">أكيد</button>
+        <button id="thinkBtn">هفكر</button>
+      </div>
+      <p id="noThinkText" hidden>مفيش تفكير يا روح ماما 😂😋</p>
+    </section>
+  </section>
+
+  <!-- النهاية -->
+  <section id="loveScreen" class="screen" hidden>
+    <div class="love-word">Love you</div>
+    <div class="big-heart">❤️</div>
+  </section>
+</main>
+
+<!-- عارض الصور -->
+<div id="photoViewer" hidden>
+  <button id="closeViewer" aria-label="إغلاق الصورة">×</button>
+  <img id="viewerImage" alt="ذكرى من السنة">
+</div>
+
+<script>
+/* ========= الإعدادات ========= */
+// نص ليل ليلة رأس السنة (1 يناير 2027) بتوقيت جهاز الزائر
+const UNLOCK_DATE = new Date(2027, 0, 1, 0, 0, 0);
+const LETTER_TITLE = "❤️Hema";
+const LETTER_TEXT = `كل سنه وانت طيب يروحي والسنه دي تكون سنه احسن بكتير من اللي عدت علينا عدينا بمراحل كتير وفاضل حاجات بسيطه وان شاء الله تحقق كل اللي نفسك فيه والسنه دي نكون سوا في بيتنا يروحي❤️🤲بحبك اوي يهيما❤️❤️"New year, new chapters, same solid brotherhood. Wishing you a strong year ahead."❤️`;
+const TYPE_SPEED = 35;
+const PHOTO_FOLDER = "./images/";
+const MAX_PHOTOS = 100;
+const PHOTO_EXTENSIONS = ["jpeg", "jpg", "png", "webp", "JPEG", "JPG", "PNG", "WEBP"];
+// true: الخانات الفاضية تظهر ، false: تظهر الصور بس
+const SHOW_EMPTY_SLOTS = false;
+// عدد مرات الهروب قبل ما الزرار يختفي
+const THINK_ESCAPES = 7;
+const SHOW_DEV_CONTROLS = true;
+
+/* ========= عناصر الصفحة ========= */
+const $ = id => document.getElementById(id);
+const screens = [$("countScreen"), $("partyScreen"), $("envelopeScreen"), $("letterScreen"), $("loveScreen")];
+
+let stage = 0;
+let previewMode = false;
+let timers = [];
+let typingInterval = null;
+let thinkTimer = null;
+let thinkMoves = 0;
+let galleryStarted = false;
+let letterFinished = false;
+let photoCount = 0;
+
+$("letterTitle").textContent = LETTER_TITLE;
+document.querySelector(".dev-controls").hidden = !SHOW_DEV_CONTROLS;
+
+function later(fn, ms) {
+  const timer = setTimeout(fn, ms);
+  timers.push(timer);
+  return timer;
+}
+
+function clearSequence() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  clearInterval(typingInterval);
+  clearTimeout(thinkTimer);
+}
+
+function showScreen(index) {
+  stage = index;
+  document.querySelectorAll("video").forEach(v => v.pause());
+  screens.forEach((screen, i) => { screen.hidden = i !== index; });
+  window.scrollTo(0, 0);
+}
+
+/* ========= العد التنازلي ========= */
+function isUnlocked() {
+  return Date.now() >= UNLOCK_DATE.getTime();
+}
+
+function updateCountdown() {
+  const remaining = Math.max(0, UNLOCK_DATE.getTime() - Date.now());
+  const total = Math.ceil(remaining / 1000);
+  const values = {
+    days: Math.floor(total / 86400),
+    hours: Math.floor(total / 3600) % 24,
+    minutes: Math.floor(total / 60) % 60,
+    seconds: total % 60
+  };
+  Object.entries(values).forEach(([key, value]) => {
+    $(key).textContent = String(value).padStart(2, "0");
+  });
+  const unlocked = remaining === 0;
+  $("openLetter").disabled = !unlocked;
+  $("countHint").textContent = unlocked ? "الرسالة جاهزة للفتح ❤️" : "الرسالة هتفتح في موعدها ❤️";
+}
+
+$("openLetter").onclick = () => {
+  if (!isUnlocked()) return;
+  previewMode = false;
+  startParty();
+};
+
+/* ========= الاحتفال ========= */
+function startParty() {
+  clearSequence();
+  showScreen(1);
+  for (let i = 0; i < 8; i++) later(burst, i * 320);
+  later(() => { if (stage === 1) showEnvelope(); }, 4000);
+}
+
+/* ========= الظرف ========= */
+function showEnvelope() {
+  clearSequence();
+  $("envelope").classList.remove("open");
+  showScreen(2);
+}
+
+$("envelope").onclick = () => {
+  if (stage !== 2) return;
+  if (!isUnlocked() && !previewMode) return;
+  if ($("envelope").classList.contains("open")) return;
+  $("envelope").classList.add("open");
+  later(showLetter, 850);
+};
+
+/* ========= كتابة الرسالة ========= */
+function resetLetterContent() {
+  $("message").textContent = "";
+  $("videos").hidden = true;
+  $("memories").hidden = true;
+  $("question").hidden = true;
+  thinkBtn.hidden = false;
+  thinkBtn.classList.remove("moving");
+  thinkBtn.style.left = "";
+  thinkBtn.style.top = "";
+  $("noThinkText").hidden = true;
+  thinkMoves = 0;
+  letterFinished = false;
+}
+
+function showLetter() {
+  clearSequence();
+  resetLetterContent();
+  showScreen(3);
+  loadGallery(); // الصور بتتحمل أثناء كتابة الرسالة
+
+  const chars = Array.from(LETTER_TEXT);
+  let i = 0;
+
+  if (chars.length === 0) {
+    finishLetter();
+    return;
+  }
+
+  typingInterval = setInterval(() => {
+    if (stage !== 3) {
+      clearInterval(typingInterval);
+      return;
+    }
+    $("message").textContent += chars[i] || "";
+    i++;
+    if (i >= chars.length) {
+      clearInterval(typingInterval);
+      finishLetter();
+    }
+  }, TYPE_SPEED);
+}
+
+function finishLetter() {
+  letterFinished = true;
+  $("videos").hidden = false;
+  if (SHOW_EMPTY_SLOTS || photoCount > 0) $("memories").hidden = false;
+  later(() => {
+    if (stage !== 3) return;
+    $("question").hidden = false;
+    startThinkButton();
+  }, 1200);
+}
+
+/* ========= الصور =========
+   حط الصور في فولدر images بالأسماء:
+   1.jpeg  2.jpeg ... لحد 100
+   الأرقام الناقصة بيتم تخطيها
+=========================== */
+function findImage(number, index = 0) {
+  const count = PHOTO_EXTENSIONS.length;
+  if (index >= count * 2) return Promise.resolve(null);
+  const name = index < count ? number : "photo (" + number + ")";
+  const src = PHOTO_FOLDER + name + "." + PHOTO_EXTENSIONS[index % count];
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(src);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  }).then(found => found || findImage(number, index + 1));
+}
+
+function addPhoto(src, number) {
+  let button = $("photo-" + number);
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "photo-" + number;
+    $("gallery").appendChild(button);
+  }
+  button.className = "photo";
+  button.textContent = "";
+  button.style.order = number;
+  button.setAttribute("aria-label", "تكبير الصورة " + number);
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "ذكرى رقم " + number;
+  img.loading = "lazy";
+
+  button.appendChild(img);
+  button.onclick = () => openViewer(src);
+  photoCount++;
+
+  if (stage === 3 && letterFinished) $("memories").hidden = false;
+}
+
+function loadGallery() {
+  if (galleryStarted) return;
+  galleryStarted = true;
+
+  if (SHOW_EMPTY_SLOTS) {
+    for (let n = 1; n <= MAX_PHOTOS; n++) {
+      const slot = document.createElement("button");
+      slot.id = "photo-" + n;
+      slot.className = "photo empty";
+      slot.style.order = n;
+      slot.textContent = "📷 " + n;
+      $("gallery").appendChild(slot);
+    }
+  }
+  let nextNumber = 1;
+
+  async function worker() {
+    while (nextNumber <= MAX_PHOTOS) {
+      const number = nextNumber++;
+      const src = await findImage(number);
+      if (src) addPhoto(src, number);
+    }
+  }
+
+  for (let i = 0; i < 8; i++) worker();
+}
+
+/* ========= الفيديوهات ========= */
+document.querySelectorAll("video").forEach(video => {
+  const show = () => { video.hidden = false; };
+  video.addEventListener("loadedmetadata", show);
+  if (video.readyState >= 1) show();
+  // لو الاسم البسيط مش موجود جرّب الاسم التاني
+  const useAlt = () => {
+    if (video.dataset.alt) {
+      video.src = video.dataset.alt;
+      delete video.dataset.alt;
+    }
+  };
+  video.addEventListener("error", useAlt);
+  if (video.error) useAlt();
+  // تشغيل فيديو واحد بس في نفس الوقت
+  video.addEventListener("play", () => {
+    document.querySelectorAll("video").forEach(v => { if (v !== video) v.pause(); });
+  });
+});
+
+/* ========= عارض الصور ========= */
+function openViewer(src) {
+  $("viewerImage").src = src;
+  $("photoViewer").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("closeViewer").focus();
+}
+
+function closeViewer() {
+  $("photoViewer").hidden = true;
+  $("viewerImage").removeAttribute("src");
+  document.body.style.overflow = "";
+}
+
+$("closeViewer").onclick = closeViewer;
+$("photoViewer").onclick = event => {
+  if (event.target === $("photoViewer")) closeViewer();
+};
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeViewer();
+});
+
+/* ========= زر هفكر ========= */
+const thinkBtn = $("thinkBtn");
+
+function moveThinkButton() {
+  if (stage !== 3 || $("question").hidden || thinkBtn.hidden) return;
+
+  thinkBtn.classList.add("moving");
+  const rect = thinkBtn.getBoundingClientRect();
+  const margin = 15;
+  const maxX = Math.max(margin, document.documentElement.clientWidth - rect.width - margin);
+  const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+  const yesRect = $("yesBtn").getBoundingClientRect();
+  let x = margin;
+  let y = margin;
+
+  for (let i = 0; i < 30; i++) {
+    x = margin + Math.random() * (maxX - margin);
+    y = margin + Math.random() * (maxY - margin);
+    const overlapsYes =
+      x < yesRect.right + 20 && x + rect.width > yesRect.left - 20 &&
+      y < yesRect.bottom + 20 && y + rect.height > yesRect.top - 20;
+    if (!overlapsYes) break;
+  }
+
+  thinkBtn.style.left = x + "px";
+  thinkBtn.style.top = y + "px";
+  thinkMoves++;
+
+  if (thinkMoves > THINK_ESCAPES) {
+    hideThinkButton();
+    clearTimeout(thinkTimer);
+  }
+}
+
+function hideThinkButton() {
+  thinkBtn.hidden = true;
+  $("noThinkText").hidden = false;
+}
+
+function startThinkButton() {
+  $("noThinkText").hidden = true;
+  clearTimeout(thinkTimer);
+  thinkMoves = 0;
+  thinkBtn.hidden = false;
+  thinkBtn.classList.remove("moving");
+  thinkBtn.style.left = "";
+  thinkBtn.style.top = "";
+}
+
+thinkBtn.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") moveThinkButton();
+});
+thinkBtn.addEventListener("pointerdown", event => {
+  event.preventDefault();
+  moveThinkButton();
+});
+thinkBtn.addEventListener("click", event => event.preventDefault());
+
+/* ========= النهاية ========= */
+function showLove() {
+  clearSequence();
+  thinkBtn.hidden = true;
+  closeViewer();
+  showScreen(4);
+  for (let i = 0; i < 7; i++) later(burst, i * 350);
+}
+$("yesBtn").onclick = showLove;
+
+/* ========= نجمتا المعاينة ========= */
+function goToStage(index) {
+  clearSequence();
+  closeViewer();
+  previewMode = true;
+  index = Math.max(0, Math.min(4, index));
+
+  if (index === 0) {
+    previewMode = false;
+    resetLetterContent();
+    $("envelope").classList.remove("open");
+    showScreen(0);
+  }
+  if (index === 1) {
+    showScreen(1);
+    for (let i = 0; i < 5; i++) later(burst, i * 250);
+  }
+  if (index === 2) showEnvelope();
+  if (index === 3) showLetter();
+  if (index === 4) showLove();
+}
+
+$("backStar").onclick = () => goToStage(stage - 1);
+$("nextStar").onclick = () => goToStage(stage + 1);
+
+/* ========= النجوم والألعاب النارية ========= */
+const canvas = $("sky");
+const ctx = canvas.getContext("2d");
+let width = 0;
+let height = 0;
+let stars = [];
+let particles = [];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resize() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({ length: 140 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.4 + .3,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+function burst() {
+  if (reducedMotion) return;
+  const x = width * (.15 + Math.random() * .7);
+  const y = height * (.12 + Math.random() * .5);
+  const colors = ["#ffd58a", "#f18ba6", "#ffe5bc", "#e84c77"];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  for (let i = 0; i < 85; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1 + Math.random() * 4;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: .009 + Math.random() * .012,
+      color,
+      radius: 1 + Math.random() * 1.5
+    });
+  }
+}
+
+function dot(x, y, r, color, alpha) {
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function draw(time) {
+  ctx.clearRect(0, 0, width, height);
+
+  stars.forEach(s => {
+    const alpha = reducedMotion ? .3 : .32 + .24 * Math.sin(time * .0015 + s.phase);
+    dot(s.x, s.y, s.r, "#ffe1b7", alpha);
+  });
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vx *= .985;
+    p.vy = p.vy * .985 + .035;
+    p.life -= p.decay;
+    dot(p.x, p.y, p.radius, p.color, Math.max(0, p.life));
+  });
+
+  particles = particles.filter(p => p.life > 0);
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+
+/* ========= تشغيل الموقع ========= */
+window.addEventListener("resize", resize);
+resize();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
