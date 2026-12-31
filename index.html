@@ -122,7 +122,7 @@ h2 { font-weight:normal; font-size:clamp(23px,5.5vw,34px); line-height:1.6; }
 }
 
 /* الفيديوهات */
-.videos { width:min(700px,100%); margin-top:32px; animation:appear 1s ease backwards; }
+.videos { width:min(900px,100%); margin-top:32px; animation:appear 1s ease backwards; }
 .videos h2 { color:var(--gold); margin:0 0 18px; }
 .video-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px,100%),1fr)); gap:13px; }
 .video-box {
@@ -135,14 +135,14 @@ h2 { font-weight:normal; font-size:clamp(23px,5.5vw,34px); line-height:1.6; }
 /* السؤال */
 .question { width:100%; margin-top:38px; animation:appear 1s ease backwards; }
 .question h2 { color:var(--gold); }
-.answers { display:flex; justify-content:center; align-items:center; gap:18px; min-height:90px; position:relative; }
+.answers { display:flex; justify-content:center; align-items:center; gap:18px; min-height:220px; position:relative; }
 #yesBtn { min-width:110px; }
 #noThinkText { color:var(--pink); font-size:20px; margin:0; animation:appear .6s ease backwards; }
 #thinkBtn {
   min-width:105px; padding:12px 22px; border:1px solid #8a6a83; border-radius:30px;
   background:#50384f; color:#e7d5e5; font-size:17px; z-index:10; touch-action:none;
+  transition:transform .14s ease;
 }
-#thinkBtn.moving { position:fixed; transition:left .14s ease, top .14s ease; }
 
 /* عارض الصور */
 #photoViewer {
@@ -241,6 +241,9 @@ h2 { font-weight:normal; font-size:clamp(23px,5.5vw,34px); line-height:1.6; }
         </div>
         <div class="video-box"><span>🎬 فيديو 2</span>
           <video src="./videos/2.mp4" data-alt="./videos/video(2).mp4" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="video-box"><span>🎬 فيديو 3</span>
+          <video src="./videos/3.mp4" data-alt="./videos/video(3).mp4" controls playsinline preload="metadata" hidden></video>
         </div>
       </div>
     </section>
@@ -384,9 +387,7 @@ function resetLetterContent() {
   $("memories").hidden = true;
   $("question").hidden = true;
   thinkBtn.hidden = false;
-  thinkBtn.classList.remove("moving");
-  thinkBtn.style.left = "";
-  thinkBtn.style.top = "";
+  thinkBtn.style.transform = "";
   $("noThinkText").hidden = true;
   thinkMoves = 0;
   letterFinished = false;
@@ -545,35 +546,33 @@ document.addEventListener("keydown", event => {
 /* ========= زر هفكر ========= */
 const thinkBtn = $("thinkBtn");
 
+// الزرار بيهرب جوه مربع السؤال بس
 function moveThinkButton() {
   if (stage !== 3 || $("question").hidden || thinkBtn.hidden) return;
 
-  thinkBtn.classList.add("moving");
-  const rect = thinkBtn.getBoundingClientRect();
-  const margin = 15;
-  const maxX = Math.max(margin, document.documentElement.clientWidth - rect.width - margin);
-  const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
-  const yesRect = $("yesBtn").getBoundingClientRect();
-  let x = margin;
-  let y = margin;
+  const box = document.querySelector(".answers");
+  const yes = $("yesBtn");
+  const maxX = box.clientWidth - thinkBtn.offsetWidth;
+  const maxY = box.clientHeight - thinkBtn.offsetHeight;
+  const now = thinkBtn.getBoundingClientRect();
+  const boxRect = box.getBoundingClientRect();
+  let x = 0;
+  let y = 0;
 
-  for (let i = 0; i < 30; i++) {
-    x = margin + Math.random() * (maxX - margin);
-    y = margin + Math.random() * (maxY - margin);
+  for (let i = 0; i < 100; i++) {
+    const tryX = Math.random() * maxX;
+    const tryY = Math.random() * maxY;
     const overlapsYes =
-      x < yesRect.right + 20 && x + rect.width > yesRect.left - 20 &&
-      y < yesRect.bottom + 20 && y + rect.height > yesRect.top - 20;
-    if (!overlapsYes) break;
+      tryX < yes.offsetLeft + yes.offsetWidth + 15 && tryX + thinkBtn.offsetWidth > yes.offsetLeft - 15 &&
+      tryY < yes.offsetTop + yes.offsetHeight + 15 && tryY + thinkBtn.offsetHeight > yes.offsetTop - 15;
+    const farEnough = Math.hypot(tryX - (now.left - boxRect.left), tryY - (now.top - boxRect.top)) > 70;
+    if (!overlapsYes && farEnough) { x = tryX; y = tryY; break; }
   }
 
-  thinkBtn.style.left = x + "px";
-  thinkBtn.style.top = y + "px";
+  thinkBtn.style.transform = `translate(${x - thinkBtn.offsetLeft}px, ${y - thinkBtn.offsetTop}px)`;
   thinkMoves++;
 
-  if (thinkMoves > THINK_ESCAPES) {
-    hideThinkButton();
-    clearTimeout(thinkTimer);
-  }
+  if (thinkMoves > THINK_ESCAPES) hideThinkButton();
 }
 
 function hideThinkButton() {
@@ -586,9 +585,7 @@ function startThinkButton() {
   clearTimeout(thinkTimer);
   thinkMoves = 0;
   thinkBtn.hidden = false;
-  thinkBtn.classList.remove("moving");
-  thinkBtn.style.left = "";
-  thinkBtn.style.top = "";
+  thinkBtn.style.transform = "";
 }
 
 thinkBtn.addEventListener("pointerenter", event => {
@@ -598,6 +595,8 @@ thinkBtn.addEventListener("pointerdown", event => {
   event.preventDefault();
   moveThinkButton();
 });
+// يمنع اللمسة على الموبايل إنها تعدّي للي تحت الزرار
+thinkBtn.addEventListener("touchstart", event => event.preventDefault(), { passive: false });
 thinkBtn.addEventListener("click", event => event.preventDefault());
 
 /* ========= النهاية ========= */
